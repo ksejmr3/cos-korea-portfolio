@@ -2,6 +2,7 @@ import Header from './components/Header.jsx'
 import HeroSection from './components/HeroSection.jsx'
 import SeasonMessageSection from './components/SeasonMessageSection.jsx'
 import CollectionIntroSection from './components/CollectionIntroSection.jsx'
+import NewArrivalsOneSection from './components/NewArrivalsOneSection.jsx'
 import './App.css'
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
       </HeroSection>
       <SeasonMessageSection />
       <CollectionIntroSection />
+      <NewArrivalsOneSection />
     </>
   )
 }

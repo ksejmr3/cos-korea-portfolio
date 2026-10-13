@@ -350,3 +350,93 @@
   z-index: 1;
 }
 
+.new-arrivals-one {
+  background: #fff;
+  color: #000;
+  height: 1080px;
+  position: relative;
+  width: 1920px;
+}
+
+.new-arrivals-one__card {
+  position: absolute;
+}
+
+.new-arrivals-one__image {
+  display: block;
+  filter: grayscale(100%);
+  height: 481px;
+  object-fit: fill;
+  width: 352px;
+}
+
+.new-arrivals-one__card--large .new-arrivals-one__image {
+  height: 1015px;
+  width: 725px;
+}
+
+.new-arrivals-one__product-name {
+  color: #000;
+  font-family: var(--font-korean);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19px;
+  margin: 15px 0 0;
+  white-space: nowrap;
+}
+
+.new-arrivals-one__editorial-title {
+  color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-latin);
+  font-size: 96px;
+  font-style: italic;
+  font-weight: 200;
+  font-variation-settings: 'opsz' 14;
+  left: 1185px;
+  line-height: 125px;
+  position: absolute;
+  top: 835px;
+  width: 435px;
+}
+
+.new-arrivals-one__editorial-line {
+  flex: 0 0 auto;
+  height: 125px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.new-arrivals-one__editorial-line + .new-arrivals-one__editorial-line {
+  margin-top: -25px;
+}
+
+.new-arrivals-one__essential,
+.new-arrivals-one__pieces {
+  color: rgba(0, 0, 0, 0.7);
+  font-family: var(--font-latin);
+  font-size: 96px;
+  font-style: italic;
+  font-weight: 200;
+  font-variation-settings: 'opsz' 14;
+  line-height: normal;
+  margin: 0;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.new-arrivals-one__essential {
+  height: 95px;
+  left: 1397px;
+  top: 1601px;
+  width: 453px;
+}
+
+.new-arrivals-one__pieces {
+  height: 94px;
+  left: 1335px;
+  top: 1696px;
+  width: 299px;
+}
+
