@@ -5,9 +5,19 @@ import CollectionIntroSection from './components/CollectionIntroSection.jsx'
 import NewArrivalsOneSection from './components/NewArrivalsOneSection.jsx'
 import NewArrivalsTwoSection from './components/NewArrivalsTwoSection.jsx'
 import CollectionEditSection from './components/CollectionEditSection.jsx'
+import CosStoriesSection from './components/CosStoriesSection.jsx'
+import CosStoriesExpanded from './components/CosStoriesExpanded.jsx'
 import './App.css'
 
 function App() {
+  const isExpandedStoriesPreview =
+    import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).get('preview') === 'cos-stories-expanded'
+
+  if (isExpandedStoriesPreview) {
+    return <CosStoriesExpanded />
+  }
+
   return (
     <>
       <HeroSection>
@@ -18,6 +28,7 @@ function App() {
       <NewArrivalsOneSection />
       <NewArrivalsTwoSection />
       <CollectionEditSection />
+      <CosStoriesSection />
     </>
   )
 }

@@ -516,6 +516,237 @@
   width: 299px;
 }
 
+.cos-stories-section {
+  background: #000;
+  color: #fff;
+  height: 1080px;
+  position: relative;
+  width: 1920px;
+}
+
+.cos-stories-section__image {
+  display: block;
+  position: absolute;
+}
+
+.cos-stories-section__image--runway,
+.cos-stories-section__image--lookbook {
+  height: 594px;
+}
+
+.cos-stories-section__image--campaign {
+  height: 800px;
+}
+
+.cos-stories-section__campaign-title,
+.cos-stories-section__campaign-season,
+.cos-stories-section__side-title,
+.cos-stories-section__side-season {
+  color: #fff;
+  font-weight: 400;
+  margin: 0;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.cos-stories-section__campaign-title,
+.cos-stories-section__campaign-season {
+  font-family: var(--font-display-fallback);
+  font-size: 150px;
+  line-height: normal;
+}
+
+.cos-stories-section__campaign-title {
+  left: 585px;
+  top: 105px;
+}
+
+.cos-stories-section__campaign-season {
+  height: 114px;
+  left: 793px;
+  top: 881px;
+  width: 334px;
+}
+
+.cos-stories-section__side-title {
+  font-family: var(--font-latin);
+  font-size: 50px;
+  font-variation-settings: 'opsz' 14;
+  font-weight: 300;
+  line-height: normal;
+  top: 238px;
+}
+
+.cos-stories-section__side-season {
+  font-family: var(--font-latin);
+  font-size: 70px;
+  font-variation-settings: 'opsz' 14;
+  font-weight: 300;
+  line-height: normal;
+  width: 166px;
+}
+
+.cos-stories-section__vertical-label,
+.cos-stories-section__campaign-label {
+  align-items: center;
+  display: flex;
+  height: 95px;
+  justify-content: center;
+  position: absolute;
+  width: 14px;
+}
+
+.cos-stories-section__vertical-label span,
+.cos-stories-section__campaign-label span {
+  color: #fff;
+  font-family: var(--font-korean);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+  transform: rotate(-90deg);
+  white-space: nowrap;
+}
+
+.cos-stories-section__campaign-label {
+  left: 669px;
+  top: 866px;
+  height: 94px;
+}
+
+.cos-stories-expanded {
+  background: #000;
+  color: #fff;
+  height: 1080px;
+  overflow: hidden;
+  position: relative;
+  width: 1920px;
+}
+
+.cos-stories-expanded__background {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+.cos-stories-expanded__background img {
+  height: 263.56%;
+  left: -0.02%;
+  max-width: none;
+  position: absolute;
+  top: -42.87%;
+  width: 100%;
+}
+
+.cos-stories-expanded__title {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 609px;
+  left: 50%;
+  position: absolute;
+  text-align: center;
+  top: 10px;
+  transform: translateX(-50%);
+  width: 1920px;
+}
+
+.cos-stories-expanded__title p {
+  color: #fff;
+  flex: 0 0 auto;
+  font-family: var(--font-display-fallback);
+  font-size: 250px;
+  font-weight: 400;
+  line-height: normal;
+  margin: 0;
+  white-space: nowrap;
+  width: 1906px;
+}
+
+.cos-stories-expanded__title p + p {
+  height: 114px;
+}
+
+.cos-stories-expanded__content {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  left: calc(50% + 0.5px);
+  position: absolute;
+  top: 653px;
+  transform: translateX(-50%);
+  width: 449px;
+}
+
+.cos-stories-expanded__description {
+  color: #fff;
+  font-family: var(--font-korean);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0;
+  text-align: center;
+  white-space: pre-wrap;
+  width: 450px;
+}
+
+.cos-stories-expanded__button {
+  background: #000;
+  border-radius: 100px;
+  height: 48px;
+  position: relative;
+  width: 195px;
+}
+
+.cos-stories-expanded__button span {
+  color: #fff;
+  font-family: var(--font-korean);
+  font-size: 16px;
+  font-weight: 500;
+  left: 16px;
+  line-height: normal;
+  position: absolute;
+  text-align: center;
+  top: 14px;
+  white-space: nowrap;
+  width: 126px;
+}
+
+.cos-stories-expanded__arrow-wrap {
+  align-items: center;
+  display: flex;
+  height: 25.755px;
+  justify-content: center;
+  left: 154px;
+  position: absolute;
+  top: 11px;
+  width: 26.372px;
+}
+
+.cos-stories-expanded__arrow-wrap img {
+  height: 21px;
+  transform: rotate(130deg);
+  width: 16px;
+}
+
+.cos-stories-expanded__cos {
+  color: #fff;
+  font-family: var(--font-latin);
+  font-size: 54px;
+  font-variation-settings: 'opsz' 14;
+  font-weight: 300;
+  left: 960px;
+  letter-spacing: -1.08px;
+  line-height: normal;
+  margin: 0;
+  position: absolute;
+  text-align: center;
+  top: 928px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
 .new-arrivals-two__continuation-title {
   color: rgba(0, 0, 0, 0.7);
   display: flex;
