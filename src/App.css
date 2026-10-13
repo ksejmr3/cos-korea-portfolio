@@ -607,6 +607,87 @@
   width: 16px;
 }
 
+.collection-edit {
+  background: rgba(255, 255, 255, 0.3);
+  height: 1080px;
+  position: relative;
+  width: 1920px;
+}
+
+.collection-edit__image {
+  display: block;
+  filter: grayscale(100%);
+  height: 1080px;
+  left: 0;
+  object-fit: fill;
+  position: absolute;
+  top: 0;
+  width: 1920px;
+}
+
+.collection-edit__info {
+  background: #fff;
+  height: 166px;
+  left: 159px;
+  overflow: hidden;
+  position: absolute;
+  top: 457px;
+  width: 1602px;
+}
+
+.collection-edit__number,
+.collection-edit__label,
+.collection-edit__description,
+.collection-edit__title {
+  margin: 0;
+  position: absolute;
+}
+
+.collection-edit__number,
+.collection-edit__label {
+  color: rgba(0, 0, 0, 0.5);
+  font-family: var(--font-korean);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.collection-edit__number {
+  left: 41px;
+  top: 40px;
+  width: 18px;
+}
+
+.collection-edit__label {
+  left: 1426px;
+  top: 40px;
+  width: 135px;
+}
+
+.collection-edit__description {
+  color: #000;
+  font-family: var(--font-korean);
+  font-size: 16px;
+  font-weight: 400;
+  left: 41px;
+  line-height: 1.35;
+  top: 72px;
+  width: 180px;
+}
+
+.collection-edit__title {
+  color: #000;
+  font-family: var(--font-display-fallback);
+  font-size: 36px;
+  font-weight: 400;
+  left: 1377px;
+  line-height: normal;
+  top: 97px;
+  white-space: nowrap;
+  width: 184px;
+}
+
 .new-arrivals-one__essential {
   height: 95px;
   left: 1397px;

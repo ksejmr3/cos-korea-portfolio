@@ -4,6 +4,7 @@ import SeasonMessageSection from './components/SeasonMessageSection.jsx'
 import CollectionIntroSection from './components/CollectionIntroSection.jsx'
 import NewArrivalsOneSection from './components/NewArrivalsOneSection.jsx'
 import NewArrivalsTwoSection from './components/NewArrivalsTwoSection.jsx'
+import CollectionEditSection from './components/CollectionEditSection.jsx'
 import './App.css'
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
       <CollectionIntroSection />
       <NewArrivalsOneSection />
       <NewArrivalsTwoSection />
+      <CollectionEditSection />
     </>
   )
 }
