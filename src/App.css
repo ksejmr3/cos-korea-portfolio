@@ -281,3 +281,72 @@
   width: 291px;
 }
 
+.collection-intro {
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  height: 1080px;
+  overflow: hidden;
+  position: relative;
+  width: 1920px;
+}
+
+.collection-intro__image {
+  display: block;
+  position: absolute;
+  object-fit: fill;
+  z-index: 0;
+}
+
+.collection-intro__image--01 {
+  height: 368px;
+  left: 39px;
+  top: 556px;
+  width: 280px;
+}
+
+.collection-intro__image--02 {
+  height: 768px;
+  left: 664px;
+  top: 156px;
+  width: 592px;
+}
+
+.collection-intro__image--03 {
+  height: 368px;
+  left: 1601px;
+  top: 155px;
+  width: 280px;
+}
+
+.collection-intro__title {
+  color: #fff;
+  font-family: var(--font-display-fallback);
+  font-size: 300px;
+  font-weight: 400;
+  height: 341px;
+  left: 650px;
+  line-height: normal;
+  margin: 0;
+  position: absolute;
+  top: 115px;
+  white-space: nowrap;
+  width: 609px;
+  z-index: 1;
+}
+
+.collection-intro__description {
+  color: #fff;
+  font-family: var(--font-korean);
+  font-size: 20px;
+  font-weight: 400;
+  left: 1271px;
+  letter-spacing: 0.2px;
+  line-height: 1.35;
+  margin: 0;
+  position: absolute;
+  top: 849px;
+  white-space: nowrap;
+  width: 273px;
+  z-index: 1;
+}
+
