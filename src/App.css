@@ -199,3 +199,85 @@
   white-space: nowrap;
   z-index: 3;
 }
+
+.season-message {
+  background: #000;
+  color: #fff;
+  height: 1080px;
+  overflow: hidden;
+  position: relative;
+  width: 1920px;
+}
+
+.season-message__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 358px;
+  left: 318px;
+  position: absolute;
+  top: 361px;
+  width: 1284px;
+}
+
+.season-message__card {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 20px;
+  height: 169px;
+  position: relative;
+}
+
+.season-message__card--quiet {
+  align-self: flex-end;
+  width: 1205px;
+}
+
+.season-message__card--timeless {
+  width: 1284px;
+}
+
+.season-message__title {
+  align-items: flex-end;
+  display: flex;
+  flex: 0 0 auto;
+  font-size: 130px;
+  font-weight: 400;
+  height: 169px;
+  line-height: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.season-message__title--quiet {
+  width: 894px;
+}
+
+.season-message__title--timeless {
+  width: 973px;
+}
+
+.season-message__title-fallback {
+  font-family: var(--font-display-fallback);
+  line-height: normal;
+  white-space: pre;
+}
+
+.season-message__title-dm {
+  font-family: var(--font-latin);
+  font-size: 130px;
+  font-weight: 200;
+  font-variation-settings: 'opsz' 14;
+  line-height: normal;
+}
+
+.season-message__image {
+  border-radius: 999px;
+  display: block;
+  flex: 0 0 auto;
+  height: 159px;
+  object-fit: cover;
+  width: 291px;
+}
+
