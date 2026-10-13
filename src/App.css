@@ -1065,3 +1065,90 @@
   width: 299px;
 }
 
+.material-craft {
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  height: 1080px;
+  position: relative;
+  width: 1920px;
+}
+
+.material-craft__title {
+  color: rgba(255, 255, 255, 0.3);
+  font-family: var(--font-display-fallback);
+  font-size: 180px;
+  font-weight: 400;
+  height: 100%;
+  inset: 0;
+  line-height: 1.15;
+  position: absolute;
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.material-craft__title-line {
+  margin: 0;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.material-craft__title-line--materials {
+  left: calc(50% + 0.5px);
+  top: 235px;
+  width: 1535px;
+}
+
+.material-craft__title-line--shaped {
+  left: 50%;
+  top: 437px;
+  width: 1920px;
+}
+
+.material-craft__title-line--care {
+  left: 50%;
+  top: 639px;
+  width: 738px;
+}
+
+.material-craft__card {
+  position: absolute;
+}
+
+.material-craft__image {
+  display: block;
+  height: 544px;
+  object-fit: fill;
+  width: 359px;
+}
+
+.material-craft__description {
+  color: #fff;
+  font-family: var(--font-korean);
+  font-size: 20px;
+  font-weight: 400;
+  left: 0;
+  line-height: normal;
+  margin: 0;
+  position: absolute;
+  top: 556px;
+  white-space: nowrap;
+}
+
+.material-craft__arrow {
+  align-items: center;
+  background: #000;
+  border-radius: 100px;
+  display: flex;
+  height: 25.755px;
+  justify-content: center;
+  position: absolute;
+  width: 26.372px;
+}
+
+.material-craft__arrow img {
+  height: 21px;
+  transform: rotate(130deg);
+  width: 16px;
+}
+

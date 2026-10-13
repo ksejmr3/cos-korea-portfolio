@@ -8,6 +8,7 @@ import CollectionEditSection from './components/CollectionEditSection.jsx'
 import CosStoriesSection from './components/CosStoriesSection.jsx'
 import CosStoriesExpanded from './components/CosStoriesExpanded.jsx'
 import DesignPhilosophySection from './components/DesignPhilosophySection.jsx'
+import MaterialCraftSection from './components/MaterialCraftSection.jsx'
 import './App.css'
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
       <CollectionEditSection />
       <CosStoriesSection />
       <DesignPhilosophySection />
+      <MaterialCraftSection />
     </>
   )
 }
