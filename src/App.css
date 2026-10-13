@@ -1,5 +1,13 @@
 @font-face {
   font-display: swap;
+  font-family: "Valky";
+  font-style: normal;
+  font-weight: 400;
+  src: url('./assets/fonts/ValkyRegular.ttf') format('truetype');
+}
+
+@font-face {
+  font-display: swap;
   font-family: 'DM Sans';
   font-style: normal;
   font-weight: 200 1000;
@@ -55,7 +63,7 @@
 }
 
 :root {
-  --font-display-fallback: Georgia, 'Times New Roman', serif;
+  --font-display: "Valky";
   --font-latin: 'DM Sans', Arial, sans-serif;
   --font-korean: Pretendard, Arial, sans-serif;
 }
@@ -152,7 +160,7 @@
 }
 
 .hero-section__title-form {
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   font-size: 350px;
   font-weight: 400;
   height: 304px;
@@ -259,7 +267,7 @@
 }
 
 .season-message__title-fallback {
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   line-height: normal;
   white-space: pre;
 }
@@ -320,7 +328,7 @@
 
 .collection-intro__title {
   color: #fff;
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   font-size: 300px;
   font-weight: 400;
   height: 341px;
@@ -551,7 +559,7 @@
 
 .cos-stories-section__campaign-title,
 .cos-stories-section__campaign-season {
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   font-size: 150px;
   line-height: normal;
 }
@@ -654,7 +662,7 @@
 .cos-stories-expanded__title p {
   color: #fff;
   flex: 0 0 auto;
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   font-size: 250px;
   font-weight: 400;
   line-height: normal;
@@ -816,7 +824,7 @@
 .design-philosophy__title {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   font-size: 70px;
   font-weight: 400;
   left: 1144px;
@@ -924,7 +932,7 @@
 
 .new-arrivals-two__editorial-copy {
   color: rgba(0, 0, 0, 0.7);
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   font-size: 56px;
   font-weight: 400;
   left: 412px;
@@ -1041,7 +1049,7 @@
 
 .collection-edit__title {
   color: #000;
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   font-size: 36px;
   font-weight: 400;
   left: 1377px;
@@ -1075,7 +1083,7 @@
 
 .material-craft__title {
   color: rgba(255, 255, 255, 0.3);
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   font-size: 180px;
   font-weight: 400;
   height: 100%;
@@ -1184,7 +1192,7 @@
 .footer-section__title {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-display-fallback);
+  font-family: var(--font-display);
   font-size: 120px;
   font-weight: 400;
   left: 45px;
