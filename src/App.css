@@ -90,6 +90,7 @@
   height: 962px;
   left: 1152px;
   top: 0;
+  transform: translate3d(0, var(--hero-scroll-offset, 0px), 0);
   width: 768px;
 }
 
@@ -105,6 +106,7 @@
   left: 77px;
   position: absolute;
   top: 20px;
+  transform: translate3d(0, var(--hero-scroll-offset, 0px), 0);
   width: 1767px;
   z-index: 3;
 }
