@@ -561,7 +561,7 @@
 .cos-stories-section__campaign-season {
   font-family: var(--font-display);
   font-size: 150px;
-  line-height: normal;
+  line-height: 171px;
 }
 
 .cos-stories-section__campaign-title {
@@ -572,6 +572,7 @@
 .cos-stories-section__campaign-season {
   height: 114px;
   left: 793px;
+  line-height: 114px;
   top: 881px;
   width: 334px;
 }
@@ -665,7 +666,7 @@
   font-family: var(--font-display);
   font-size: 250px;
   font-weight: 400;
-  line-height: normal;
+  line-height: 284px;
   margin: 0;
   white-space: nowrap;
   width: 1906px;
@@ -1053,7 +1054,7 @@
   font-size: 36px;
   font-weight: 400;
   left: 1377px;
-  line-height: normal;
+  line-height: 41px;
   top: 97px;
   white-space: nowrap;
   width: 184px;
