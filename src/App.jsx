@@ -7,6 +7,7 @@ import NewArrivalsTwoSection from './components/NewArrivalsTwoSection.jsx'
 import CollectionEditSection from './components/CollectionEditSection.jsx'
 import CosStoriesSection from './components/CosStoriesSection.jsx'
 import CosStoriesExpanded from './components/CosStoriesExpanded.jsx'
+import DesignPhilosophySection from './components/DesignPhilosophySection.jsx'
 import './App.css'
 
 function App() {
@@ -29,6 +30,7 @@ function App() {
       <NewArrivalsTwoSection />
       <CollectionEditSection />
       <CosStoriesSection />
+      <DesignPhilosophySection />
     </>
   )
 }
