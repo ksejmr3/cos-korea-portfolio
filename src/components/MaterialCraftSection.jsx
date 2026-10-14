@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import craftImage01 from '../assets/images/material-craft/IMG_CRAFT_01.png'
 import craftImage02 from '../assets/images/material-craft/IMG_CRAFT_02.png'
 import craftImage03 from '../assets/images/material-craft/IMG_CRAFT_03.png'
@@ -49,8 +50,43 @@ function MaterialCraftArrow({ left, top }) {
 }
 
 function MaterialCraftSection() {
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+
+    let frameId = 0
+    const updateProgress = () => {
+      cancelAnimationFrame(frameId)
+      frameId = requestAnimationFrame(() => {
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY
+        const scrollProgress = Math.min(
+          1,
+          Math.max(0, (window.scrollY - sectionTop) / section.offsetHeight),
+        )
+
+        section.style.setProperty('--material-craft-progress', scrollProgress)
+      })
+    }
+
+    updateProgress()
+    window.addEventListener('scroll', updateProgress, { passive: true })
+    window.addEventListener('resize', updateProgress)
+
+    return () => {
+      cancelAnimationFrame(frameId)
+      window.removeEventListener('scroll', updateProgress)
+      window.removeEventListener('resize', updateProgress)
+    }
+  }, [])
+
   return (
-    <section aria-label="Material and craft" className="material-craft">
+    <section
+      aria-label="Material and craft"
+      className="material-craft"
+      ref={sectionRef}
+    >
       <div aria-label="MATERIALS SHAPED WITH CARE" className="material-craft__title">
         <p className="material-craft__title-line material-craft__title-line--materials">
           MATERIALS
