@@ -1,73 +1,80 @@
 import { useEffect, useRef } from 'react'
-import collectionEditImage from '../assets/images/collection-edit/IMG_COLLECTION_EDIT.png'
+import tailoringImage from '../assets/images/collection-edit/IMG_COLLECTION_EDIT.png'
+import knitwearImage from '../assets/images/new-arrivals-1/IMG_PRODUCT_03.png'
+import accessoriesImage from '../assets/images/new-arrivals-1/IMG_PRODUCT_04.png'
+
+const editions = [
+  { title: 'TAILORING', image: tailoringImage, description: '구조적인 실루엣과 정교한 비율로 완성한 새로운 테일러링.' },
+  { title: 'KNITWEAR', image: knitwearImage, description: '가벼운 소재와 섬세한 텍스처로 만나는 시즌 니트웨어.' },
+  { title: 'ACCESSORIES', image: accessoriesImage, description: '일상의 스타일을 완성하는 가방과 액세서리.' },
+]
+
+const clamp = (value) => Math.min(1, Math.max(0, value))
 
 function CollectionEditSection() {
-  const sectionRef = useRef(null)
+  const trackRef = useRef(null)
+  const stageRef = useRef(null)
 
   useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return undefined
+    const track = trackRef.current
+    const stage = stageRef.current
+    const desktop = window.matchMedia('(min-width: 1201px) and (prefers-reduced-motion: no-preference)')
+    const scenes = Array.from(stage.children)
+    let frame = 0
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let animationFrame = 0
-
-    const updateImageScale = () => {
-      animationFrame = 0
-
-      if (reducedMotion.matches) {
-        section.style.setProperty('--collection-edit-image-scale', '1')
+    function update() {
+      frame = 0
+      if (!desktop.matches) {
+        scenes.forEach((scene) => scene.querySelector('.collection-edit__info').removeAttribute('aria-hidden'))
         return
       }
 
-      const progress = Math.min(
-        1,
-        Math.max(0, (window.innerHeight - section.getBoundingClientRect().top) / window.innerHeight),
-      )
-      const scale = 0.84 + progress * 0.16
-      section.style.setProperty('--collection-edit-image-scale', scale.toFixed(4))
+      const range = Math.max(track.offsetHeight - stage.offsetHeight, 1)
+      const progress = clamp(-track.getBoundingClientRect().top / range)
+      const position = progress * editions.length
+      const activeIndex = Math.min(editions.length - 1, Math.floor(position))
+
+      scenes.forEach((scene, index) => {
+        // Give the incoming photograph the first half of each boundary interval.
+        const reveal = index === 0 ? 1 : clamp((position - index + 0.30) / 0.60)
+        scene.style.setProperty('--edit-reveal', String(reveal))
+        scene.querySelector('.collection-edit__info').setAttribute('aria-hidden', String(index !== activeIndex))
+      })
+      stage.style.setProperty('--collection-edit-progress', progress.toFixed(4))
     }
 
-    const scheduleUpdate = () => {
-      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateImageScale)
+    function schedule() {
+      if (!frame) frame = window.requestAnimationFrame(update)
     }
 
-    scheduleUpdate()
-    window.addEventListener('scroll', scheduleUpdate, { passive: true })
-    window.addEventListener('resize', scheduleUpdate)
-    reducedMotion.addEventListener('change', scheduleUpdate)
-
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    desktop.addEventListener('change', schedule)
     return () => {
-      window.cancelAnimationFrame(animationFrame)
-      window.removeEventListener('scroll', scheduleUpdate)
-      window.removeEventListener('resize', scheduleUpdate)
-      reducedMotion.removeEventListener('change', scheduleUpdate)
-      section.style.removeProperty('--collection-edit-image-scale')
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      desktop.removeEventListener('change', schedule)
     }
   }, [])
 
   return (
-    <section aria-label="Collection edit" className="collection-edit" ref={sectionRef}>
-      <img
-        alt=""
-        className="collection-edit__image"
-        height="1080"
-        src={collectionEditImage}
-        width="1920"
-      />
-
-      <div className="collection-edit__info">
-        <p className="collection-edit__number">01</p>
-        <p className="collection-edit__label">COLLECTION EDIT</p>
-        <p className="collection-edit__description">
-          정제된 실루엣과
-          <br />
-          섬세한 균형으로 완성한
-          <br />
-          새로운 테일러링
-        </p>
-        <p className="collection-edit__title">TAILORING</p>
-      </div>
-    </section>
+    <div className="collection-edit-scroll collection-edit-scroll--editions" ref={trackRef}>
+      <section aria-label="Collection edit" className="collection-edit" ref={stageRef}>
+        {editions.map(({ title, image, description }, index) => (
+          <article className="collection-edit__edition" key={title}>
+            <img alt="" className="collection-edit__image" src={image} decoding="async" />
+            <div className="collection-edit__info">
+              <p className="collection-edit__number">{String(index + 1).padStart(2, '0')}</p>
+              <p className="collection-edit__label">COLLECTION EDIT</p>
+              <p className="collection-edit__description">{description}</p>
+              <p className="collection-edit__title">{title}</p>
+            </div>
+          </article>
+        ))}
+      </section>
+    </div>
   )
 }
 

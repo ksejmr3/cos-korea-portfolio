@@ -32,20 +32,28 @@ const craftCards = [
 ]
 
 const craftArrows = [
-  { left: 502, top: 844 },
-  { left: 1101, top: 628 },
-  { left: 1702, top: 769 },
+  { id: '01', left: 502, top: 844 },
+  { id: '02', left: 1101, top: 628 },
+  { id: '03', left: 1702, top: 769 },
 ]
 
-function MaterialCraftArrow({ left, top }) {
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+
+const smoothstep = (start, end, value) => {
+  const progress = clamp((value - start) / (end - start))
+  return progress * progress * (3 - 2 * progress)
+}
+
+function MaterialCraftArrow({ id, left, top }) {
   return (
-    <div
-      aria-hidden="true"
-      className="material-craft__arrow"
+    <a
+      aria-label={`View material study ${id}`}
+      className={`material-craft__arrow material-craft__arrow--${id}`}
+      href={`#/materials/${id}`}
       style={{ left, top }}
     >
       <img alt="" src={rightArrow} />
-    </div>
+    </a>
   )
 }
 
@@ -56,28 +64,57 @@ function MaterialCraftSection() {
     const section = sectionRef.current
     if (!section) return undefined
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frameId = 0
-    const updateProgress = () => {
-      cancelAnimationFrame(frameId)
-      frameId = requestAnimationFrame(() => {
-        const sectionTop = section.getBoundingClientRect().top + window.scrollY
-        const scrollProgress = Math.min(
-          1,
-          Math.max(0, (window.scrollY - sectionTop) / section.offsetHeight),
-        )
 
-        section.style.setProperty('--material-craft-progress', scrollProgress)
+    const setMotion = (name, progress, distance, startScale = 1) => {
+      section.style.setProperty(`--material-${name}-opacity`, progress)
+      section.style.setProperty(`--material-${name}-y`, `${(1 - progress) * distance}px`)
+      section.style.setProperty(
+        `--material-${name}-scale`,
+        startScale + (1 - startScale) * progress,
+      )
+    }
+
+    const updateProgress = () => {
+      frameId = 0
+      const entryProgress = reducedMotion.matches
+        ? 1
+        : clamp(
+            (window.innerHeight - section.getBoundingClientRect().top) /
+              window.innerHeight,
+          )
+
+      section.style.setProperty('--material-craft-progress', entryProgress)
+      setMotion('title', smoothstep(0.05, 0.32, entryProgress), 30, 0.96)
+      const cardMotion = [
+        [0.27, 0.65, 0.36, 76],
+        [0.40, 0.78, 0.30, 42],
+        [0.53, 0.90, 0.22, 96],
+      ]
+      cardMotion.forEach(([start, end, travel, vertical], index) => {
+        const name = `card-0${index + 1}`
+        const position = smoothstep(start, end, entryProgress)
+        setMotion(name, position, vertical)
+        section.style.setProperty(`--material-${name}-x`, `${(1 - position) * travel * 100}vw`)
+        section.style.setProperty(`--material-${name}-opacity`, smoothstep(start, start + 0.07, entryProgress))
       })
     }
 
-    updateProgress()
-    window.addEventListener('scroll', updateProgress, { passive: true })
-    window.addEventListener('resize', updateProgress)
+    const scheduleUpdate = () => {
+      if (!frameId) frameId = requestAnimationFrame(updateProgress)
+    }
+
+    scheduleUpdate()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    reducedMotion.addEventListener('change', scheduleUpdate)
 
     return () => {
       cancelAnimationFrame(frameId)
-      window.removeEventListener('scroll', updateProgress)
-      window.removeEventListener('resize', updateProgress)
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      reducedMotion.removeEventListener('change', scheduleUpdate)
     }
   }, [])
 
@@ -99,24 +136,28 @@ function MaterialCraftSection() {
         </p>
       </div>
 
-      {craftCards.map((card) => (
-        <div
-          className={`material-craft__card material-craft__card--${card.id}`}
-          key={card.id}
-          style={{ left: card.left, top: card.top }}
-        >
-          <img alt="" className="material-craft__image" src={card.image} />
-          <p
-            className="material-craft__description"
-            style={{ width: card.descriptionWidth }}
+      <div className="material-craft__card-rail">
+        {craftCards.map((card) => (
+          <a
+            aria-label={`${card.description} concept`}
+            className={`material-craft__card material-craft__card--${card.id}`}
+            href={`#/materials/${card.id}`}
+            key={card.id}
+            style={{ left: card.left, top: card.top }}
           >
-            {card.description}
-          </p>
-        </div>
-      ))}
+            <img alt="" className="material-craft__image" src={card.image} />
+            <p
+              className="material-craft__description"
+              style={{ width: card.descriptionWidth }}
+            >
+              {card.description}
+            </p>
+          </a>
+        ))}
+      </div>
 
       {craftArrows.map((arrow) => (
-        <MaterialCraftArrow key={`${arrow.left}-${arrow.top}`} {...arrow} />
+        <MaterialCraftArrow key={arrow.id} {...arrow} />
       ))}
     </section>
   )

@@ -83,31 +83,35 @@ const products = [
 function NewArrivalsOneSection() {
   return (
     <section aria-label="New arrivals" className="new-arrivals-one">
-      {products.map((product) => (
-        <article
-          className={`new-arrivals-one__card${product.large ? ' new-arrivals-one__card--large' : ''}`}
-          key={product.number}
-          style={{
-            left: `${product.x}px`,
-            top: `${product.y}px`,
-            width: `${product.width}px`,
-          }}
-        >
-          <img
-            alt=""
-            className="new-arrivals-one__image"
-            height={product.imageHeight}
-            src={product.image}
-            width={product.width}
-          />
-          <p
-            className="new-arrivals-one__product-name"
-            style={{ width: `${product.nameWidth}px` }}
+      <div className="new-arrivals-one__rail">
+        {products.map((product) => (
+          <a
+            aria-label={`${product.name} 콘셉트 보기`}
+            className={`new-arrivals-one__card${product.large ? ' new-arrivals-one__card--large' : ''}`}
+            href={`#/collection/product/${product.number}`}
+            key={product.number}
+            style={{
+              left: `${product.x}px`,
+              top: `${product.y}px`,
+              width: `${product.width}px`,
+            }}
           >
-            {product.name}
-          </p>
-        </article>
-      ))}
+            <img
+              alt={product.name}
+              className="new-arrivals-one__image"
+              height={product.imageHeight}
+              src={product.image}
+              width={product.width}
+            />
+            <p
+              className="new-arrivals-one__product-name"
+              style={{ width: `${product.nameWidth}px` }}
+            >
+              {product.name}
+            </p>
+          </a>
+        ))}
+      </div>
 
       <div aria-label="New arrivals" className="new-arrivals-one__editorial-title">
         <p className="new-arrivals-one__editorial-line">NEW</p>

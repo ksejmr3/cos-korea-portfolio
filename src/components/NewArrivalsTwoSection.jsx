@@ -47,21 +47,25 @@ function NewArrivalsTwoSection() {
         </div>
       </article>
 
-      {products.map((product) => (
-        <article
-          className="new-arrivals-two__card"
-          key={product.number}
-          style={{ left: `${product.x}px`, top: `${product.y}px`, width: '352px' }}
-        >
-          <img alt="" className="new-arrivals-two__image" src={product.image} />
-          <p
-            className="new-arrivals-two__product-name"
-            style={{ top: '481px', width: `${product.nameWidth}px` }}
+      <div className="new-arrivals-two__rail">
+        {products.map((product) => (
+          <a
+            aria-label={`${product.name} 콘셉트 보기`}
+            className="new-arrivals-two__card"
+            href={`#/collection/product/${product.number}`}
+            key={product.number}
+            style={{ left: `${product.x}px`, top: `${product.y}px`, width: '352px' }}
           >
-            {product.name}
-          </p>
-        </article>
-      ))}
+            <img alt={product.name} className="new-arrivals-two__image" src={product.image} />
+            <p
+              className="new-arrivals-two__product-name"
+              style={{ top: '481px', width: `${product.nameWidth}px` }}
+            >
+              {product.name}
+            </p>
+          </a>
+        ))}
+      </div>
 
       <p className="new-arrivals-two__editorial-copy">
         BETWEEN
@@ -71,10 +75,10 @@ function NewArrivalsTwoSection() {
         MOVEMENT
       </p>
 
-      <div aria-label="View all" className="new-arrivals-two__view-all">
+      <a aria-label="View all collection concepts" className="new-arrivals-two__view-all" href="#/collection">
         <span>VIEW ALL</span>
         <img alt="" src={rightArrow} />
-      </div>
+      </a>
     </section>
   )
 }
